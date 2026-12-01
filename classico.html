@@ -311,7 +311,19 @@ var S = {
 
 /* Lati B: progetti personali, brevi */
 var BSIDES = [
-  { id: 'b1', it: { t: 'Lo So Io Cosa Vuoi', c: 'Web app, hackathon', res: 'Vinto in 4 ore.' }, en: { t: 'Lo So Io Cosa Vuoi', c: 'Web app, hackathon', res: 'Won in 4 hours.' }, dur: '2:00' },
+  { id: 'b1', dur: '2:00',
+    it: { t: 'Lo So Io Cosa Vuoi', c: 'Web app che ti aiuta a scegliere cosa mangiare', res: 'Hackathon interno vinto in 4 ore, poi diventato una web app funzionante.',
+          prob: '“Cosa mangiamo?” è la domanda che non finisce mai. Volevo un modo veloce, e un po’ giocoso, per rispondere senza scorrere liste infinite di ristoranti e ricette.',
+          fatto: 'All’hackathon aziendale su Figma Make ho costruito da solo il prototipo in 4 ore: come Akinator, ti fa poche domande e indovina cosa ti va. Dopo la vittoria l’ho portato avanti fino a farlo diventare una web app vera, con un’interfaccia brutalista e l’AI che propone il piatto.',
+          out: 'Un prodotto che funziona, nato da un prototipo di un pomeriggio: dall’idea al design fino al codice, tutto fatto da me.',
+          ruolo: 'Tutto da solo: idea, design e sviluppo',
+          con: 'Figma Make, Next.js, Claude API, Supabase, Vercel' },
+    en: { t: 'Lo So Io Cosa Vuoi', c: 'A web app that helps you decide what to eat', res: 'Won an internal hackathon in 4 hours, then grew into a working web app.',
+          prob: '“What should we eat?” is the question that never ends. I wanted a quick, slightly playful way to answer it without scrolling endless lists of restaurants and recipes.',
+          fatto: 'At a company Figma Make hackathon I built the prototype on my own in 4 hours: like Akinator, it asks you a few questions and guesses what you feel like. After winning, I kept working on it until it became a real web app, with a brutalist interface and AI suggesting the dish.',
+          out: 'A product that works, born from an afternoon prototype: from the idea to the design to the code, all done by me.',
+          ruolo: 'Everything, solo: idea, design and development',
+          con: 'Figma Make, Next.js, Claude API, Supabase, Vercel' } },
   { id: 'b2', it: { t: 'Broom', c: 'Gioco di carte in Godot', res: 'Prototipo giocabile.' }, en: { t: 'Broom', c: 'Card game in Godot', res: 'Playable prototype.' }, dur: '2:00' }
 ];
 var DUR = { '301': '6:00', '302': '4:00', '303': '3:00', '304': '3:30', '305': '3:00' };
@@ -410,9 +422,9 @@ function lcd(){
 function trackHTML(k){
   var all = ALL(), a = all[k], L = U[lang], LS = S[lang], h = '';
   h += '<h2 class="title" tabindex="-1">' + esc(a.d.t) + '</h2><p class="lede">' + esc(a.d.c) + '</p><p><span class="result">' + esc(a.d.res) + '</span></p>';
-  if (a.b) { h += '<p class="note">' + esc(L.bNote) + '</p>'; }
+  if (a.b && !a.d.prob) { h += '<p class="note">' + esc(L.bNote) + '</p>'; }
   else {
-    var d = a.d, t = a.full;
+    var d = a.d, t = a.full || {};
     h += '<h3>' + esc(LS.prob) + '</h3><p>' + esc(d.prob) + '</p><h3>' + esc(LS.fatto) + '</h3><p>' + esc(d.fatto) + '</p><h3>' + esc(LS.out) + '</h3><p>' + esc(d.out) + '</p>';
     h += '<dl class="credits"><dt>' + esc(LS.ruolo) + '</dt><dd>' + esc(d.ruolo) + '</dd><dt>' + esc(LS.con) + '</dt><dd>' + esc(d.con) + '</dd></dl>';
     (t.shots || []).forEach(function(s){ h += '<figure' + (s.cls ? ' class="' + s.cls + '"' : '') + '><img src="casi/' + s.img + '" width="' + s.w + '" height="' + s.h + '" alt="' + esc(s[lang][0]) + '"><figcaption>' + esc(s[lang][1]) + '</figcaption></figure>'; });
