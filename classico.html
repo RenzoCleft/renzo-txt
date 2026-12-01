@@ -311,7 +311,7 @@ var S = {
 
 /* Lati B: progetti personali, brevi */
 var BSIDES = [
-  { id: 'b1', dur: '2:00',
+  { id: 'b1', dur: '2:00', link: 'https://www.figma.com/make/BkauJ5MEHeFWUjUZxerXY1/LO-SO-IO-COSA-VUOI',
     it: { t: 'Lo So Io Cosa Vuoi', c: 'Web app che ti aiuta a scegliere cosa mangiare', res: 'Hackathon interno vinto in 4 ore, poi diventato una web app funzionante.',
           prob: '“Cosa mangiamo?” è la domanda che non finisce mai. Volevo un modo veloce, e un po’ giocoso, per rispondere senza scorrere liste infinite di ristoranti e ricette.',
           fatto: 'All’hackathon aziendale su Figma Make ho costruito da solo il prototipo in 4 ore: come Akinator, ti fa poche domande e indovina cosa ti va. Dopo la vittoria l’ho portato avanti fino a farlo diventare una web app vera, con un’interfaccia brutalista e l’AI che propone il piatto.',
@@ -357,7 +357,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': 
 
 /* tutti i brani: 5 progetti + 2 lati B */
 function ALL(){ return TRACKS.map(function(t){ return { id: t.id, d: t[lang], dur: DUR[t.id], full: t }; })
-  .concat(BSIDES.map(function(b){ return { id: b.id, d: b[lang], dur: b.dur, b: true }; })); }
+  .concat(BSIDES.map(function(b){ return { id: b.id, d: b[lang], dur: b.dur, b: true, full: b }; })); }
 
 /* ===== Stato ===== */
 var st = { mode: 'boot', sel: 0, i: 0, w: 0 };
